@@ -96,6 +96,11 @@
     --sq-dark: #779556;
   }
 
+:global(.chess button) {
+  text-align: center;
+  border-radius: 0;
+}
+
 /* ── blocks ── */
 :global(.chess .stack) {
   display: flex;

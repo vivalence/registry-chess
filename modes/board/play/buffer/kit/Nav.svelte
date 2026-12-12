@@ -45,11 +45,11 @@
 <nav class="nav" class:narrow>
   {#if !narrow}<span class="brand">♞</span>{/if}
   {#each TABS as tab (tab.type)}
-    <button class="tab" class:active={tab.type === active} class:busy={opening === tab.type} disabled={opening !== null} title={`${tab.label} mode`} onclick={() => go(tab)}>{tab.label}</button>
+    <button class="mode" class:active={tab.type === active} class:busy={opening === tab.type} disabled={opening !== null} title={`${tab.label} mode`} onclick={() => go(tab)}>{tab.label}</button>
   {/each}
   {#if fault}<span class="fault">{fault}</span>{/if}
   <span class="engine" title={hint}>
-    <span class="dot" class:on={status?.present === true} class:off={status?.present === false}></span>{#if !narrow}engine{/if}
+    <span class="pip" class:on={status?.present === true} class:off={status?.present === false}></span>{#if !narrow}engine{/if}
   </span>
 </nav>
 
@@ -71,7 +71,7 @@
     font-size: var(--font-size-md);
     line-height: 1;
   }
-  .tab {
+  .mode {
     flex: 0 1 auto;
     min-width: 0;
     padding: 0 11px;
@@ -87,22 +87,22 @@
     text-overflow: ellipsis;
     cursor: pointer;
   }
-  .narrow .tab {
+  .narrow .mode {
     padding: 0 7px;
     font-size: var(--font-size-xs);
   }
-  .tab:hover:not(:disabled) {
+  .mode:hover:not(:disabled) {
     color: var(--t1);
   }
-  .tab.active {
+  .mode.active {
     color: var(--primary);
     background: color-mix(in srgb, var(--primary) 12%, transparent);
     box-shadow: inset 0 -2px 0 var(--primary);
   }
-  .tab.busy {
+  .mode.busy {
     color: var(--primary);
   }
-  .tab:disabled {
+  .mode:disabled {
     cursor: default;
   }
   .fault {
@@ -127,17 +127,17 @@
     font-size: var(--font-size-xs);
     white-space: nowrap;
   }
-  .dot {
+  .pip {
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: var(--b3);
   }
-  .dot.on {
+  .pip.on {
     background: var(--success);
     box-shadow: 0 0 5px var(--success);
   }
-  .dot.off {
+  .pip.off {
     background: var(--danger);
     box-shadow: 0 0 5px var(--danger);
   }

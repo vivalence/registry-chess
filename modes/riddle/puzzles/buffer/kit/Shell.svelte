@@ -186,10 +186,10 @@
       </div>
 
       {#if shown}
-        <aside class="dock" class:side={!narrow} class:under={narrow} class:cover style:width={narrow ? null : `${dockWidth}px`} style:height={narrow ? `${dockHeight}px` : null} style:bottom={cover ? `${bar}px` : null}>
+        <aside class="drawer" class:side={!narrow} class:under={narrow} class:sheet={cover} style:width={narrow ? null : `${dockWidth}px`} style:height={narrow ? `${dockHeight}px` : null} style:bottom={cover ? `${bar}px` : null}>
           <div class="handle" title="drag to resize the panel" onpointerdown={resize}><span class="pill"></span></div>
           <!-- the tab strip first, so its rule continues the seat row's rule across the dock; the note sits under it -->
-          <div class="tabs">
+          <div class="panels">
             {#each panels as item (item.id)}
               <button class:active={panel === item.id} onclick={() => (panel = item.id)}>{item.label}</button>
             {/each}
@@ -197,7 +197,7 @@
           </div>
           {#if note}
             <div class="note">
-              <span class="dot" class:primary={note.tone === "primary"} class:success={note.tone === "success"} class:warning={note.tone === "warning"} class:danger={note.tone === "danger"} class:secondary={note.tone === "secondary"}></span>
+              <span class="pip" class:primary={note.tone === "primary"} class:success={note.tone === "success"} class:warning={note.tone === "warning"} class:danger={note.tone === "danger"} class:secondary={note.tone === "secondary"}></span>
               {#if note.by}<span class="by">{note.by}</span>{/if}
               <span class="said">{note.text}</span>
             </div>
@@ -404,7 +404,7 @@
     min-height: 6px;
   }
   /* no overflow clip here: the resize handle straddles the dock's edge, half of it outside */
-  .dock {
+  .drawer {
     position: relative;
     z-index: 4;
     flex: none;
@@ -415,13 +415,13 @@
     flex-direction: column;
     background: var(--s1);
   }
-  .dock.side {
+  .drawer.side {
     border-left: 1px solid var(--b0);
   }
-  .dock.under {
+  .drawer.under {
     border-top: 1px solid var(--b0);
   }
-  .dock.cover {
+  .drawer.sheet {
     position: absolute;
     left: 0;
     right: 0;
@@ -476,18 +476,18 @@
     font-size: var(--font-size-xs);
     line-height: 1.45;
   }
-  .note .dot {
+  .note .pip {
     width: 5px;
     height: 5px;
     flex: none;
     border-radius: 50%;
     background: var(--b3);
   }
-  .note .dot.primary { background: var(--primary); }
-  .note .dot.success { background: var(--success); }
-  .note .dot.warning { background: var(--warning); }
-  .note .dot.danger { background: var(--danger); }
-  .note .dot.secondary { background: var(--secondary); }
+  .note .pip.primary { background: var(--primary); }
+  .note .pip.success { background: var(--success); }
+  .note .pip.warning { background: var(--warning); }
+  .note .pip.danger { background: var(--danger); }
+  .note .pip.secondary { background: var(--secondary); }
   .note .by {
     flex: none;
     color: var(--t3);
@@ -498,7 +498,7 @@
     text-wrap: pretty;
   }
   /* the seat row's height, border inside: the two rules meet at the dock's edge */
-  .tabs {
+  .panels {
     flex: none;
     display: flex;
     align-items: stretch;
@@ -507,7 +507,7 @@
     border-bottom: 1px solid var(--b0);
     background: var(--s2);
   }
-  .tabs button {
+  .panels button {
     padding: 0 11px;
     border: none;
     border-right: 1px solid var(--b0);
@@ -519,14 +519,14 @@
     white-space: nowrap;
     cursor: pointer;
   }
-  .tabs button:hover {
+  .panels button:hover {
     color: var(--t1);
   }
-  .tabs button.active {
+  .panels button.active {
     color: var(--primary);
     background: color-mix(in srgb, var(--primary) 12%, transparent);
   }
-  .tabs .close {
+  .panels .close {
     margin-left: auto;
     border-right: none;
     border-left: 1px solid var(--b0);

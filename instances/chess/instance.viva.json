@@ -29,7 +29,8 @@
         "@chess/riddle/puzzles",
         "@chess/coach/practice",
         "@chess/coach/coach",
-        "@chess/library/games"
+        "@chess/library/games",
+        "@chess/drill/notation"
       ],
       "consume": {
         "engine": {

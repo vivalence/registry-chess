@@ -22,7 +22,7 @@ describe("library mode — the assembly", () => {
 
   it("P-bundle: Library.svelte bundles with its kit, no chessground", { sanitizeResources: false, sanitizeOps: false }, async () => {
     const store = Deno.makeTempDirSync({ prefix: "chess-library-" });
-    const bundle = await paladin.bundler(store).bundle({ mime: mime.dom.svelte, entry: ENTRY });
+    const bundle = await paladin.bundle.directory(store).bundle({ mime: mime.dom.svelte, entry: ENTRY });
     expect(bundle.entries[0].hash).toBeTruthy();
     const files = [];
     for await (const entry of Deno.readDir(`${store}/bundle`)) files.push(entry.name);
@@ -84,7 +84,7 @@ describe("library mode — the corpus in a list", { sanitizeResources: false, sa
     await shelf.call("/library/import", { buffer: buffer.id, pgn: SCHOLAR });
     const held = await rig.entities.buffer.findOne({ id: buffer.id });
     const { text, body } = await renderView(ENTRY, { buffer: { id: held.id, data: held.data } });
-    expect(text).toMatch(/^♞ play study riddles practice library engine all/);
+    expect(text).toMatch(/^♞ play study riddles practice library drills engine all/);
     expect(text).toMatch(/all result\.1-0 result\.0-1 result\.½-½ analysed opening\.eco\.A/);
     expect(text).toMatch(/import/);
     expect(text).toMatch(/already held — nothing duplicated\./);
@@ -92,7 +92,7 @@ describe("library mode — the corpus in a list", { sanitizeResources: false, sa
     expect(body).toMatch(/<button disabled title="clear the filter"/);
     expect(text).toMatch(/Anderssen – Kieseritzky 1-0 London 1851 7 open →/);
     expect(text).toMatch(/Scholar – Victim 1-0/);
-    expect(body).toMatch(/class="tab [^"]*\bactive\b[^"]*"[^>]*>library</);
+    expect(body).toMatch(/class="mode [^"]*\bactive\b[^"]*"[^>]*>library</);
     expect(body).not.toMatch(/#[0-9a-fA-F]{6}\b/);
   });
 });

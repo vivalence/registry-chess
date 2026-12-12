@@ -8,7 +8,7 @@
 </script>
 
 <div class="seat" class:top={at === "top"} class:bottom={at === "bottom"}>
-  <span class="dot" class:active></span>
+  <span class="pip" class:active></span>
   <span class="name">{name}</span>
   {#if kind}
     {#if onkind}<button class="chip" title={kindHint} onclick={onkind}>{kind}</button>{:else}<span class="chip">{kind}</span>{/if}
@@ -43,7 +43,7 @@
   .seat.bottom {
     border-top: 1px solid var(--b0);
   }
-  .dot {
+  .pip {
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -51,7 +51,7 @@
     background: var(--b3);
     box-shadow: 0 0 5px var(--b3);
   }
-  .dot.active {
+  .pip.active {
     background: var(--primary);
     box-shadow: 0 0 5px var(--primary);
   }

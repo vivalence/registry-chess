@@ -7,6 +7,7 @@ export const TABS = [
   { type: "riddle", slug: "puzzles", label: "riddles" },
   { type: "coach", slug: "practice", label: "practice" },
   { type: "library", slug: "games", label: "library" },
+  { type: "drill", slug: "notation", label: "drills" },
 ];
 
 export const modes = (daemon) => daemon?.entities?.mode?.$entities?.get?.() ?? [];

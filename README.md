@@ -1,8 +1,8 @@
 # @chess
 
-A chess domain for [vivalence](https://github.com/vivalence/vivalence): games, positions, openings and puzzles as literals; the rules behind one door; an engine consumed, never declared; five modes over one corpus.
+A chess domain for [vivalence](https://github.com/vivalence/vivalence): games, positions, openings and puzzles as literals; the rules behind one door; an engine consumed, never declared; six modes over one corpus.
 
-Play the engine or a hallucinator, post-mortem any game ply by ply, solve riddles in five levels, practise with a coach that talks, keep a library. Every mode reads and writes the same rows.
+Play the engine or a hallucinator, post-mortem any game ply by ply, solve riddles in five levels, practise with a coach that talks, keep a library, drill the board's letters and numbers against a clock. Every mode reads and writes the same rows.
 
 ![Play mode: you as white against stockfish at full strength, seat and time-control setup in the dock](docs/play.png)
 
@@ -23,7 +23,7 @@ Without an engine the daemon still plays, imports, exports, classifies and serve
 
 ```
 package.viva.js                     @chess/package/chess
-instances/chess/                    @chess/instance/chess — domain + 4 topologies + 2 topographies + 5 modes, engine consumed
+instances/chess/                    @chess/instance/chess — domain + 4 topologies + 2 topographies + 7 modes, engine consumed
 domain/                             @chess/domain/chess — entities, rules, aperture, tools, types
 topologies/                         game · position · opening · puzzle — symbols only, one TOPOGRAPHICAL root each
 topographies/                       openings (3 810 catalogued) · puzzles (1 000 riddles) — harvest.js each
@@ -34,6 +34,7 @@ modes/
   riddle/puzzles                    the riddles
   coach/practice                    the talking coach
   library/games                     the corpus in a list
+  drill/notation                    timed reps: squares and moves by name
 tests/                              rig.js · render.js · kit.test.js
 ```
 
@@ -62,8 +63,9 @@ Datasets are plain JS arrays of `{ slug, traits, trait, symbols }`. Positions an
 | Riddles | riddle | `puzzles` | five levels, novice to master; a streak, a nudge, a reveal; a wrong move says what it was, what was wanted, and the engine's line against it; every attempt is a trace |
 | Practice | coach | `practice` | agentic: the coach plays you through its tools and talks in the dock; the board is the buffer, the talk is the thread |
 | Library | library | `games` | the corpus in a list; filter by result, opening, analysis; paste a PGN; open any game in the study |
+| Drills | drill | `notation` | timed reps, nothing kept between rounds. Squares: a name to click, a lit square to type. Moves: a written line to play, a played move to type — one piece on an empty board, or a window of a catalogued opening, 1 · 2 · 4 · 8 moves in a row. A round is 30 s, 60 s or endless; the daemon deals a deck, the view times every answer, the buffer keeps the last round's figures |
 
-A mode never imports outside its directory. The five modes each carry the same `buffer/kit/` (Shell · Board · Nav · Seat · Moves · Ladder · Theme · layout.js · open.js) and `tests/kit.test.js` pins the copies byte-equal — edit one, copy five.
+A mode never imports outside its directory. The six modes with a view each carry the same `buffer/kit/` (Shell · Board · Nav · Seat · Moves · Ladder · Theme · layout.js · open.js) and `tests/kit.test.js` pins the copies byte-equal — edit one, copy six.
 
 Every view is a `Shell`: the nav, then seat · board · seat with a rail on the board's right edge (flip and the panel toggle on top, the mode's actions below — a destructive one arms on the first press and fires on the second), and a dock of panel tabs. `kit/layout.js` places the dock from the buffer's own measured size, never the window's: beside the board on landscape, under it on portrait, and over the board's foot as a sheet under 760px, which lifts the board by its own height until the board would drop under 240px. `f` flips, `p` shows or hides the dock, while the buffer holds the focus. The library has no board; its page is Shell's children.
 
@@ -98,6 +100,7 @@ export const chess = {
     "@chess/riddle/puzzles",
     "@chess/coach/practice",
     "@chess/library/games",
+    "@chess/drill/notation",
   ],
   consume: {
     engine: {
@@ -271,6 +274,7 @@ async owner(kind) {
 | `rung(position, elo)` · `ladder(position, { elo, plays, … })` | the ladder cache: what the engine limited to `elo` played here; it only ever grows |
 | `seal({ tags, moves, initial, variant, result, reason, seats, clock, source, opening })` | the ONLY writer of a game — replays the line, digests the identity, stamps result and termination symbols |
 | `classify(fens)` | the deepest catalogued opening along a line — one query, last hit wins |
+| `lines({ plies }, opts)` | catalogued openings at least that long, in random order — what the drill deals |
 | `analysed(game, report)` | stamps `ANALYSED` |
 | `puzzle({ level, themes, exclude })` · `pose({ id, fen, solution, rating, themes })` | one riddle at random in a level; the puzzle harvest's writer |
 | `card` · `search(query)` | the list projection; slug, opening name, players and event as `$like` |

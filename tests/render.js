@@ -6,7 +6,7 @@
 // run from the repo root (`deno test --config deno.jsonc …`) so svelte resolves through the import
 // map; the server entry is the bare npm specifier because the map carries no `svelte/server`.
 import { compile } from "svelte/compiler";
-import { render } from "npm:svelte@5.39.6/server";
+import { render } from "npm:svelte@5.57.3/server";
 import { atom } from "nanostores";
 
 // the map's exact `svelte` entry resolves; its `svelte/internal/` PREFIX does not (deno cannot

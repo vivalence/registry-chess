@@ -5,7 +5,7 @@
   import { play as sound } from "./sound.js";
   import { PIECESETS } from "./pieces.js";
 
-  const { fen, orientation = "white", lastMove = null, dests = {}, movable = false, check = false, pieceset = "chessnut", theme = "inherit", hint = null, tints = {}, onmove = null } = $props();
+  const { fen, orientation = "white", lastMove = null, dests = {}, movable = false, check = false, pieceset = "chessnut", theme = "inherit", hint = null, tints = {}, coords = true, onmove = null, onsquare = null } = $props();
 
   // a move that lands sounds — the user's or the other seat's, or a step through a game. the
   // first render is silent (a loaded game arrives with its last move), and so is a reset
@@ -76,8 +76,8 @@
           tint: tints?.[name(square)] ?? null,
           grab: canMove(square) || targets.includes(square),
           lifted: drag?.from === square,
-          rank: col === 0 ? String(rank + 1) : "",
-          file: row === 7 ? FILES[file] : "",
+          rank: coords && col === 0 ? String(rank + 1) : "",
+          file: coords && row === 7 ? FILES[file] : "",
         });
       }
     }
@@ -118,9 +118,11 @@
   };
 
   const down = (event) => {
-    if (!movable || promoting) return;
+    if (promoting) return;
     const found = hit(event);
     if (!found) return;
+    onsquare?.(name(found.square));
+    if (!movable) return;
     if (selected != null && selected !== found.square && play(selected, found.square)) return;
     if (!canMove(found.square)) return void (selected = null);
     pressed = found;
@@ -160,13 +162,13 @@
   <text x="50" y="91" text-anchor="middle" font-size={GLYPH_SIZE[role]}>{GLYPH[role]}</text>
 {/snippet}
 
-<div class="board" class:movable data-board={theme}>
+<div class="chessboard" class:movable data-board={theme}>
   <div class="grid" bind:this={grid} onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}>
     {#each squares as s (s.square)}
-      <div class="sq" class:light={s.light} class:dark={!s.light} class:selected={s.selected} class:last={s.last} class:check={s.check} class:hint={s.hint} class:good={s.tint === "good"} class:bad={s.tint === "bad"} class:grab={s.grab}>
+      <div class="sq" class:light-square={s.light} class:dark-square={!s.light} class:selected={s.selected} class:last={s.last} class:check={s.check} class:hint={s.hint} class:good={s.tint === "good"} class:bad={s.tint === "bad"} class:grab={s.grab}>
         {#if s.role && pieceset === "glyph"}<svg class="piece glyph" class:white={s.white} class:black={!s.white} class:lifted={s.lifted} data-role={s.role} viewBox="0 0 100 100">{@render glyph(s.role)}</svg>
         {:else if s.role}<svg class="piece" class:white={s.white} class:black={!s.white} class:lifted={s.lifted} data-role={s.role} viewBox={PIECESETS[pieceset].frame} preserveAspectRatio="xMidYMax meet">{@html PIECESETS[pieceset][s.white ? "white" : "black"][s.role]}</svg>{/if}
-        {#if s.dot}<span class="dot"></span>{/if}
+        {#if s.dot}<span class="target"></span>{/if}
         {#if s.ring}<span class="ring"></span>{/if}
         {#if s.rank}<span class="coord rank">{s.rank}</span>{/if}
         {#if s.file}<span class="coord file">{s.file}</span>{/if}
@@ -189,7 +191,7 @@
 </div>
 
 <style>
-  .board {
+  .chessboard {
     position: relative;
     container-type: inline-size;
     width: 100%;
@@ -209,10 +211,10 @@
     place-items: center;
     aspect-ratio: 1;
   }
-  .sq.light {
+  .sq.light-square {
     background-color: var(--sq-light);
   }
-  .sq.dark {
+  .sq.dark-square {
     background-color: var(--sq-dark);
   }
   .sq.last {
@@ -274,7 +276,7 @@
   .piece.lifted {
     opacity: 0.25;
   }
-  .dot {
+  .target {
     position: absolute;
     width: 32%;
     height: 32%;
@@ -304,10 +306,10 @@
     bottom: 0.6cqw;
     right: 0.7cqw;
   }
-  .light .coord {
+  .light-square .coord {
     color: var(--sq-dark);
   }
-  .dark .coord {
+  .dark-square .coord {
     color: var(--sq-light);
   }
   .ghost {

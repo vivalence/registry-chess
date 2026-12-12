@@ -29,7 +29,7 @@ describe("riddle mode — the assembly", () => {
 
   it("P-bundle: Riddles.svelte bundles with its kit, no chessground", { sanitizeResources: false, sanitizeOps: false }, async () => {
     const store = Deno.makeTempDirSync({ prefix: "chess-riddles-" });
-    const bundle = await paladin.bundler(store).bundle({ mime: mime.dom.svelte, entry: ENTRY });
+    const bundle = await paladin.bundle.directory(store).bundle({ mime: mime.dom.svelte, entry: ENTRY });
     expect(bundle.entries[0].hash).toBeTruthy();
     const files = [];
     for await (const entry of Deno.readDir(`${store}/bundle`)) files.push(entry.name);
@@ -215,14 +215,14 @@ describe("riddle mode — solving through the aperture", { sanitizeResources: fa
     await riddle.call("/riddle/hint", { buffer: buffer.id });
     const held = await rig.entities.buffer.findOne({ id: buffer.id });
     const { text, body } = await renderView(ENTRY, { buffer: { id: held.id, data: held.data } });
-    expect(text).toMatch(/^♞ play study riddles practice library engine riddle \d+ club · 1500/);
+    expect(text).toMatch(/^♞ play study riddles practice library drills engine riddle \d+ club · 1500/);
     expect(text).toMatch(/⇅ ☰ ♪ ↺ \? ◉ › you white to move riddle ✕/);
     expect(text).toMatch(/white to move · find the idea the ♛ on e1 moves\. streak gone\. \? nudge ◉ reveal › skip level/);
     expect(body).toMatch(/title="shows the piece · costs the streak" disabled/);
     expect(text).toMatch(/level 1 2 3 4 5 club · 1400–1800/);
     expect(text).toMatch(/streak 0 solved \d+ · failed \d+ · nudged \d+/);
     expect(text).toMatch(/mate-in-2/);
-    expect(body).toMatch(/class="tab [^"]*\bactive\b[^"]*"[^>]*>riddles</);
+    expect(body).toMatch(/class="mode [^"]*\bactive\b[^"]*"[^>]*>riddles</);
     expect(body).toMatch(/class="sq [^"]*\bhint\b/);
     expect(body).not.toMatch(/#[0-9a-fA-F]{6}\b/);
   });

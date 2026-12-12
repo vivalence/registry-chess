@@ -1,3 +1,4 @@
+import { raw } from "@mikro-orm/core";
 import { traits } from "@vivalence/typology";
 import { v } from "@vivalence/typology";
 import * as rules from "../../rules/index.js";
@@ -5,6 +6,13 @@ import * as rules from "../../rules/index.js";
 export const CATALOGUED = traits.define("CATALOGUED", {
   schematic: v.object({}, { additionalProperties: true }),
   repository: {
+    lines(where, opts) {
+      return this.find(
+        { ontology: "opening", trait: { CATALOGUED: { plies: { $gte: where.plies } } } },
+        { ...opts, orderBy: { [raw("random()")]: "asc" } },
+      );
+    },
+
     async classify(fens) {
       const epds = fens.map((fen) => rules.epd(fen));
       const rows = await this.find({ ontology: "opening", trait: { CATALOGUED: { epd: { $in: epds } } } });

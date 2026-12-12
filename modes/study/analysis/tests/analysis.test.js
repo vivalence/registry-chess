@@ -20,7 +20,7 @@ describe("analysis mode — the assembly", () => {
 
   it("P-bundle: Analysis.svelte bundles with its kit, no chessground", { sanitizeResources: false, sanitizeOps: false }, async () => {
     const store = Deno.makeTempDirSync({ prefix: "chess-analysis-" });
-    const bundle = await paladin.bundler(store).bundle({ mime: mime.dom.svelte, entry: ENTRY });
+    const bundle = await paladin.bundle.directory(store).bundle({ mime: mime.dom.svelte, entry: ENTRY });
     expect(bundle.entries[0].hash).toBeTruthy();
     const files = [];
     for await (const entry of Deno.readDir(`${store}/bundle`)) files.push(entry.name);
@@ -128,13 +128,13 @@ describe("analysis mode — a study through the aperture", { sanitizeResources: 
     await study.call("/analysis/seek", { buffer: buffer.id, ply: 1 });
     const held = await rig.entities.buffer.findOne({ id: buffer.id });
     const { text, body } = await renderView(ENTRY, { buffer: { id: held.id, data: held.data } });
-    expect(text).toMatch(/^♞ play study riddles practice library engine Kieseritzky black/);
+    expect(text).toMatch(/^♞ play study riddles practice library drills engine Kieseritzky black/);
     expect(text).toMatch(/⇅ ☰ ♪ ↺ ‹ › » ≈ Anderssen white report moves elo ✕/);
     expect(text).toMatch(/Anderssen – Kieseritzky 1-0 london · 1851 · 1-0/);
     expect(text).toMatch(/white · accuracy [\d.]+ % black · accuracy [\d.]+ %/);
     expect(text).toMatch(/1\. e4 · \w+ · [\d.]+% → [\d.]+% · engine: \w+/);
     expect(body).toMatch(/class="evalbar/);
-    expect(body).toMatch(/class="tab [^"]*\bactive\b[^"]*"[^>]*>study</);
+    expect(body).toMatch(/class="mode [^"]*\bactive\b[^"]*"[^>]*>study</);
     const priced = await renderView(LADDER, { ladder: held.data.ladders["1"], move: "1. e4" }, { raw: true });
     expect(priced.text).toMatch(/^elo of this move · 1\. e4 1600 a club player's move/);
     expect(body).not.toMatch(/#[0-9a-fA-F]{6}\b/);

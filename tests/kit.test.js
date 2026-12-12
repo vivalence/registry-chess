@@ -29,7 +29,7 @@ const carriers = async () => {
 describe("the kit — one copy per mode, pinned equal", () => {
   it("P-kit-equal: every chess mode carries the same Board · Nav · Seat · Moves · Theme · Shell · Ladder · layout.js · material.js · open.js · pieces.js · sound.js", async () => {
     const modes = await carriers();
-    expect(modes.map((mode) => mode.slice(ROOT.length))).toEqual(["board/play", "coach/practice", "library/games", "riddle/puzzles", "study/analysis"]);
+    expect(modes.map((mode) => mode.slice(ROOT.length))).toEqual(["board/play", "coach/practice", "drill/notation", "library/games", "riddle/puzzles", "study/analysis"]);
     const [reference, ...others] = modes;
     for (const file of KIT) {
       const canon = await Deno.readTextFile(`${reference}/buffer/kit/${file}`);
@@ -40,10 +40,10 @@ describe("the kit — one copy per mode, pinned equal", () => {
     }
   });
 
-  it("P-kit-opens: open.js names the five tabs and finds a sibling by type and slug", async () => {
+  it("P-kit-opens: open.js names the six tabs and finds a sibling by type and slug", async () => {
     const [reference] = await carriers();
     const kit = await import(`file://${reference}/buffer/kit/open.js`);
-    expect(kit.TABS.map((tab) => tab.label)).toEqual(["play", "study", "riddles", "practice", "library"]);
+    expect(kit.TABS.map((tab) => tab.label)).toEqual(["play", "study", "riddles", "practice", "library", "drills"]);
     const daemon = { entities: { mode: { $entities: { get: () => [{ id: "m1", type: "study", slug: "analysis" }] } } } };
     expect(kit.sibling(daemon, kit.TABS[1]).id).toBe("m1");
     expect(kit.sibling(daemon, kit.TABS[0])).toBe(null);
@@ -76,6 +76,9 @@ describe("the kit — one copy per mode, pinned equal", () => {
     for (const rank of ["1", "2", "8"]) expect(body).toMatch(new RegExp(`class="coord rank[^"]*">${rank}<`));
     for (const file of ["a", "h"]) expect(body).toMatch(new RegExp(`class="coord file[^"]*">${file}<`));
     expect((body.match(/class="sq [^"]*grab/g) ?? []).length).toBe(2);
+    const bare = await renderView(`${reference}/buffer/kit/Board.svelte`, { fen: START, coords: false }, { raw: true });
+    expect((bare.body.match(/class="sq /g) ?? []).length).toBe(64);
+    expect(bare.body).not.toMatch(/class="coord /);
   });
 
   it("P-theme-ships: the served bundle of every view carries the kit's variable definitions, every theme override and the pulse", { sanitizeResources: false, sanitizeOps: false }, async () => {
@@ -87,7 +90,7 @@ describe("the kit — one copy per mode, pinned equal", () => {
       const views = [];
       for await (const entry of Deno.readDir(`${mode}/buffer`)) if (entry.name.endsWith(".svelte")) views.push(entry.name);
       expect(views.length).toBe(1);
-      const bundle = await paladin.bundler(store).bundle({ mime: mime.dom.svelte, entry: `${mode}/buffer/${views[0]}` });
+      const bundle = await paladin.bundle.directory(store).bundle({ mime: mime.dom.svelte, entry: `${mode}/buffer/${views[0]}` });
       const code = await Deno.readTextFile(`${store}/bundle${bundle.entries[0].mount}`);
       await Deno.remove(store, { recursive: true });
       const where = mode.slice(ROOT.length);
@@ -121,16 +124,16 @@ describe("the kit — one copy per mode, pinned equal", () => {
     }
   });
 
-  it("P-nav-renders: the bar prints the five tabs with the host's tab active and an engine dot", async () => {
+  it("P-nav-renders: the bar prints the six tabs with the host's tab active and an engine dot", async () => {
     const [reference] = await carriers();
     const { text, body } = await renderView(`${reference}/buffer/kit/Nav.svelte`, { active: "riddle", terminal: {}, daemon: {} }, { raw: true });
-    expect(text).toMatch(/^♞ play study riddles practice library engine$/);
-    expect(body).toMatch(/class="tab [^"]*\bactive\b[^"]*"[^>]*>riddles</);
-    expect(body).not.toMatch(/class="tab [^"]*\bactive\b[^"]*"[^>]*>play</);
+    expect(text).toMatch(/^♞ play study riddles practice library drills engine$/);
+    expect(body).toMatch(/class="mode [^"]*\bactive\b[^"]*"[^>]*>riddles</);
+    expect(body).not.toMatch(/class="mode [^"]*\bactive\b[^"]*"[^>]*>play</);
     // narrow folds the knight and the dot's word away; the tabs and the dot stay
     const folded = await renderView(`${reference}/buffer/kit/Nav.svelte`, { active: "riddle", terminal: {}, daemon: {}, narrow: true }, { raw: true });
-    expect(folded.text).toBe("play study riddles practice library");
-    expect(folded.body).toMatch(/class="dot/);
+    expect(folded.text).toBe("play study riddles practice library drills");
+    expect(folded.body).toMatch(/class="pip/);
   });
 
   it("P-layout: the dock sits beside on landscape, under on portrait, over the board's foot on a phone; the rail leaves the board's side for a bar under it", async () => {

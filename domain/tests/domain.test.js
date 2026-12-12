@@ -17,7 +17,7 @@ describe("domain module — what the runtime mounts", () => {
     expect(Object.keys(domain.traits).sort()).toEqual(["literal", "note", "symbol"]);
     expect(domain.traits.note.map((held) => held.name)).toEqual(["TRACED"]);
     const verbs = domain.traits.literal.flatMap((held) => Object.keys(held.repository));
-    expect(verbs.sort()).toEqual(["analysed", "card", "classify", "evaluated", "ladder", "mint", "owner", "pose", "puzzle", "reach", "record", "rung", "seal", "search", "symbolsNamed"]);
+    expect(verbs.sort()).toEqual(["analysed", "card", "classify", "evaluated", "ladder", "lines", "mint", "owner", "pose", "puzzle", "reach", "record", "rung", "seal", "search", "symbolsNamed"]);
     expect(new Set(verbs).size).toBe(verbs.length);
   });
 

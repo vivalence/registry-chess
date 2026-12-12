@@ -10,7 +10,7 @@ const STORE = `${Deno.makeTempDirSync({ prefix: "chess-play-" })}`;
 // longer carries chessground. what the view PRINTS is pinned in match.test.js (P-render).
 describe("play view — the bundle", { sanitizeResources: false, sanitizeOps: false }, () => {
   it("P-bundle: Play.svelte bundles with its kit inside and no chessground, no external https import", async () => {
-    const bundle = await paladin.bundler(STORE).bundle({ mime: mime.dom.svelte, entry: ENTRY });
+    const bundle = await paladin.bundle.directory(STORE).bundle({ mime: mime.dom.svelte, entry: ENTRY });
     expect(bundle.entries[0].mime).toBe(mime.dom.svelte);
     expect(bundle.entries[0].hash).toBeTruthy();
     const files = [];

@@ -22,7 +22,7 @@ describe("practice mode — the assembly", () => {
 
   it("P-bundle: Practice.svelte bundles with its kit, no chessground", { sanitizeResources: false, sanitizeOps: false }, async () => {
     const store = Deno.makeTempDirSync({ prefix: "chess-practice-" });
-    const bundle = await paladin.bundler(store).bundle({ mime: mime.dom.svelte, entry: ENTRY });
+    const bundle = await paladin.bundle.directory(store).bundle({ mime: mime.dom.svelte, entry: ENTRY });
     expect(bundle.entries[0].hash).toBeTruthy();
     const files = [];
     for await (const entry of Deno.readDir(`${store}/bundle`)) files.push(entry.name);
@@ -154,12 +154,12 @@ describe("practice mode — the coach's hands", { sanitizeResources: false, sani
       { id: "t4", role: "assistant", parts: [{ type: "text", text: "Nice opening move. Watch the centre." }] },
     ];
     const { text, body } = await renderView(ENTRY, { buffer: { id: held.id, data: held.data }, thread: { id: "thread-1", $turns: atom(turns) } });
-    expect(text).toMatch(/^♞ play study riddles practice library engine coach club · assisted/);
+    expect(text).toMatch(/^♞ play study riddles practice library drills engine coach club · assisted/);
     expect(text).toMatch(/⇅ ☰ ♪ \+ ≈ ⚑ you student white/);
     expect(text).toMatch(/talk moves 2 elo ✕ coach · 1… e5 Meeting the centre\./);
     expect(text).toMatch(/practice_assess ScriptedFish depth 12/);
     expect(text).toMatch(/Nice opening move\. Watch the centre\. send$/);
-    expect(body).toMatch(/class="tab [^"]*\bactive\b[^"]*"[^>]*>practice</);
+    expect(body).toMatch(/class="mode [^"]*\bactive\b[^"]*"[^>]*>practice</);
     expect(body).toMatch(/placeholder="ask the coach…"/);
     expect(body).not.toMatch(/#[0-9a-fA-F]{6}\b/);
     // the elo tab prints the ladder the buffer keeps for the student's move

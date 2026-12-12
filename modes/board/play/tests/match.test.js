@@ -307,7 +307,7 @@ describe("play mode — a match through the aperture", { sanitizeResources: fals
     await board.call("/match/move", { buffer: buffer.id, uci: "e2e4" });
     const held = await rig.entities.buffer.findOne({ id: buffer.id });
     const { text, body } = await renderView(ENTRY, { buffer: { id: held.id, data: held.data } });
-    expect(text).toMatch(/^♞ play study riddles practice library engine stockfish engine 1600 elo/);
+    expect(text).toMatch(/^♞ play study riddles practice library drills engine stockfish engine 1600 elo/);
     expect(text).toMatch(/you user/);
     expect(text).toMatch(/\b(3:0[0-2]|2:5\d)\b/);
     expect(text).toMatch(/⇅ ☰ ♪ \+ ½ ⚑/);
