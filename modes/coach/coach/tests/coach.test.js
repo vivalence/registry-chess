@@ -18,10 +18,10 @@ describe("coach — headless, offering skills", () => {
   });
 
   it("P-own-tools: the coach's reads are armed on its own harness, never offered", async () => {
-    const ctx = { hallucination: { primer: new Vector(), policy: {}, tools: new Vector() } };
+    const ctx = { hallucination: { prompt: new Vector(), policy: {}, tools: new Vector() } };
     const probe = new Vector().graft(coach.harness).open("probe", () => null);
     await steer.dispatch.invoke(probe, "/probe", steer.strategy.direct)(ctx);
-    expect((await shape.primer.load(ctx.hallucination.primer, ctx)).coach).toMatch(/You are a chess coach/);
+    expect((await shape.prompt.load(ctx.hallucination.prompt, ctx)).coach).toMatch(/You are a chess coach/);
     expect(ctx.hallucination.tools.patterns.map((pattern) => pattern.nature).sort()).toEqual(["analyse", "board", "game", "games", "puzzle", "solution"]);
   });
 });

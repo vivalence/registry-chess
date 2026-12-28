@@ -27,16 +27,16 @@ export const harness = new Vector();
 harness
   .branch("object")
   .use(async (ctx, next) => {
-    ctx.hallucination.primer.open("seat", SEAT);
+    ctx.hallucination.prompt.open("seat", SEAT);
     await next();
   });
 
 harness
   .branch("dialogue")
   .use(async (ctx, next) => {
-    ctx.hallucination.primer.open("coach", TALK);
+    ctx.hallucination.prompt.open("coach", TALK);
     // the board this conversation sits beside, with the engine's lines there — seen before asked
     const board = await beside(ctx);
-    if (board) ctx.hallucination.primer.open("board", `The board beside this conversation, as it stands now:\n${board}`);
+    if (board) ctx.hallucination.prompt.open("board", `The board beside this conversation, as it stands now:\n${board}`);
     await next();
   });

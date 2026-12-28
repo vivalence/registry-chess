@@ -37,11 +37,11 @@ describe("play mode — the agent's hands", { sanitizeResources: false, sanitize
   it("P-beside: the talk sees the thread's newest board and the engine's lines there before it asks", async () => {
     const buffer = await board.call("/match/create", { seats: { white: { kind: "user" }, black: { kind: "user" } } });
     await board.call("/match/move", { buffer: buffer.id, uci: "d2d4" });
-    const ctx = { ...shard.context.lift(contexts.daemonDie, rig.daemon), mode: board.mode, thread: rig.thread, hallucination: { primer: new Vector(), policy: {} } };
+    const ctx = { ...shard.context.lift(contexts.daemonDie, rig.daemon), mode: board.mode, thread: rig.thread, hallucination: { prompt: new Vector(), policy: {} } };
     const probe = new Vector().graft(play.harness);
     probe.branch("dialogue").open("probe", () => null);
     await steer.dispatch.invoke(probe, "/dialogue/probe", steer.strategy.direct)(ctx);
-    const system = await shape.primer.load(ctx.hallucination.primer, ctx);
+    const system = await shape.prompt.load(ctx.hallucination.prompt, ctx);
     expect(system.coach).toBe(TALK);
     expect(system.board).toMatch(new RegExp(`Board ${buffer.id}`));
     expect(system.board).toMatch(/Moves: 1\. d4/);

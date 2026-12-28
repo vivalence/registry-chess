@@ -12,6 +12,6 @@ export const COACH = [
 
 export const harness = new Vector()
   .use(async (ctx, next) => {
-    ctx.hallucination.primer.open("coach", COACH);
+    ctx.hallucination.prompt.open("coach", COACH);
     await next();
   });

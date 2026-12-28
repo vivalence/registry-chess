@@ -22,7 +22,7 @@ const EXPLAIN = [
 
 export const harness = new Vector()
   .use(async (ctx, next) => {
-    ctx.hallucination.primer.open("explain", EXPLAIN);
+    ctx.hallucination.prompt.open("explain", EXPLAIN);
     await next();
   });
 
