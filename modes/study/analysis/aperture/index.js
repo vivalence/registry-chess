@@ -85,7 +85,7 @@ aperture
       nature: "/run",
       valence: "Run the engine over every position of the loaded game and stream progress; the report lands on the buffer. Example: { buffer: \"01JQ…\", depth: 14 }.",
       input: v.object({ buffer: BUFFER, depth: v.integer().default(14).optional() }),
-      yields: PROGRESS,
+      streams: PROGRESS,
     },
     async function* (ctx) {
       const { buffer, data } = await load(ctx, ctx.input.buffer);

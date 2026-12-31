@@ -85,7 +85,7 @@ aperture
         "Let the coach take its turn on the board's thread: it reads the board, asks the engine, plays its move through its tools and answers the student. " +
         "Streams the hallucination; the board updates through the buffer. Example: { buffer: \"01JQ…\" }.",
       input: v.object({ buffer: BUFFER }),
-      yields: Packet.Response,
+      streams: Packet.Response,
     },
     async (ctx) => {
       const { buffer, data } = await load(ctx, ctx.input.buffer);
@@ -109,7 +109,7 @@ aperture
         "The student asks the coach something without moving; the coach answers from the board on the board's thread. " +
         'Streams the hallucination. Example: { buffer: "01JQ…", text: "why not Qxb7?" }.',
       input: v.object({ buffer: BUFFER, text: v.string().desc('The student\'s words. Example: "why not Qxb7?".') }),
-      yields: Packet.Response,
+      streams: Packet.Response,
     },
     async (ctx) => {
       const { buffer } = await load(ctx, ctx.input.buffer);

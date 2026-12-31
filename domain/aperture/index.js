@@ -352,7 +352,7 @@ const analysisDoor = new Vector().open(
       initial: types.FEN.optional(),
       depth: v.integer().default(14).optional(),
     }),
-    yields: types.PROGRESS,
+    streams: types.PROGRESS,
   },
   async function* (ctx) {
     const literal = ctx.entities.literal;
